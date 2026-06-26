@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐾 PetShop Alegria - Banho & Tosa</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #ffe6f0 0%, #fff0e6 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* ===== INTRODUÇÃO (SPLASH SCREEN) ===== */
+        #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #fce4ec 0%, #f8bbd0 40%, #f48fb1 70%, #ec407a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            overflow: hidden;
+        }
+
+        #intro.hide {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        #intro .intro-content {
+            text-align: center;
+            animation: aparecerIntro 1.5s ease-out;
+            padding: 20px;
+        }
+
+        @keyframes aparecerIntro {
+            0% { opacity: 0; transform: translateY(40px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        #intro .logo {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            animation: flutuar 3s ease-in-out infinite;
+        }
+
+        #intro h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #4a1a2e;
+            text-shadow: 0 4px 0 #fce4ec, 0 8px 20px rgba(0, 0, 0, 0.15);
+            letter-spacing: 2px;
+        }
+
+        #intro h1 span {
+            color: #ffd54f;
+            text-shadow: 0 0 20px rgba(255, 213, 79, 0.4);
+        }
+
+        #intro .subtitle {
+            font-size: 1.6rem;
+            color: #6d4c41;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 12px 30px;
+            border-radius: 60px;
+            margin-top: 15px;
+            display: inline-block;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+        }
+
+        #intro .patinhas-intro {
+            font-size: 2.8rem;
+            letter-spacing: 14px;
+            margin-top: 20px;
+            animation: piscar 2s infinite;
+        }
+
+        #intro .loading-bar {
+            margin-top: 30px;
+            width: 200px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        #intro .loading-bar .fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ffd54f, #ff6f00);
+            border-radius: 10px;
+            animation: carregar 2.8s ease-in-out forwards;
+        }
+
+        @keyframes carregar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* ===== ANIMAÇÕES GERAIS ===== */
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes piscar {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes aparecer {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes chuvinha {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(120px) rotate(720deg); opacity: 0; }
+        }
+
+        .animado {
+            animation: aparecer 0.8s ease-out;
+        }
+
+        /* ===== CONTAINER PRINCIPAL ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(8px);
+            border-radius: 60px 60px 40px 40px;
+            padding: 30px 35px 50px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: mostrarApp 1s ease-out 2.8s forwards;
+        }
+
+        @keyframes mostrarApp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RECEPÇÃO ===== */
+        .recepcao {
+            text-align: center;
+            padding: 20px 10px 30px;
+            background: radial-gradient(circle at 10% 30%, #fce4ec, #fff3e0);
+            border-radius: 80px 80px 40px 40px;
+            margin-bottom: 40px;
+            border: 3px dashed #ffab91;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recepcao h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #6d4c41;
+            text-shadow: 0 4px 0 #ffccbc, 0 8px 12px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+            animation: flutuar 3s ease-in-out infinite;
+        }
+
+        .recepcao h1 span {
+            display: inline-block;
+            animation: piscar 2s infinite;
+        }
+
+        .recepcao p {
+            font-size: 1.4rem;
+            color: #4e342e;
+            background: rgba(255, 224, 178, 0.7);
+            display: inline-block;
+            padding: 8px 30px;
+            border-radius: 60px;
+            margin-top: 12px;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffb74d;
+        }
+
+        .patinhas {
+            font-size: 2.8rem;
+            letter-spacing: 12px;
+            margin-top: 8px;
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            top: -30px;
+            font-size: 1.6rem;
+            animation: chuvinha linear infinite;
+            opacity: 0.7;
+        }
+
+        /* ===== CARDS DOS PLANOS ===== */
+        .planos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            flex: 1 1 260px;
+            max-width: 340px;
+            background: white;
+            border-radius: 50px 50px 30px 30px;
+            padding: 30px 20px 35px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            transition: 0.3s ease;
+            border: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 24px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .card-barato { background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-color: #64b5f6; }
+        .card-premium { background: linear-gradient(135deg, #fff9c4, #ffecb3); border-color: #ffb300; }
+        .card-busca { background: linear-gradient(135deg, #f3e5f5, #e1bee7); border-color: #ab47bc; }
+        .card-aluguel { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-color: #66bb6a; }
+
+        .card h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .card .preco {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        .card .preco span {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #555;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 18px 0;
+            text-align: left;
+        }
+
+        .card ul li {
+            padding: 6px 0;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+        }
+
+        .card ul li::before {
+            content: "🐾 ";
+            font-size: 1.2rem;
+        }
+
+        /* ===== AGENDAMENTO ===== */
+        .agendamento {
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            border-radius: 60px;
+            padding: 30px 30px 40px;
+            border: 3px solid #ffab91;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            scroll-margin-top: 30px;
+        }
+
+        .agendamento h2 {
+            font-size: 2.2rem;
+            color: #4e342e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .form-group {
+            flex: 1 1 200px;
+            min-width: 180px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #3e2723;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 40px;
+            border: 2px solid #ffb74d;
+            background: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #e65100;
+            box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.25);
+        }
+
+        .btn-agendar {
+            background: #ff6f00;
+            padding: 14px 44px;
+            font-size: 1.2rem;
+            margin-top: 8px;
+            border-radius: 60px;
+            border: none;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(255, 111, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-agendar:hover {
+            transform: scale(1.05);
+            background: #e65100;
+        }
+
+        .mensagem {
+            margin-top: 24px;
+            padding: 16px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-align: center;
+            background: #c8e6c9;
+            color: #1b5e20;
+            border: 2px solid #66bb6a;
+            display: none;
+            animation: aparecer 0.5s;
+        }
+
+        .mensagem.mostrar {
+            display: block;
+        }
+
+        /* ===== LISTA DE AGENDAMENTOS ===== */
+        .lista-agendamentos {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 3px dashed #ffab91;
+        }
+
+        .lista-agendamentos h3 {
+            font-size: 1.8rem;
+            color: #4e342e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .lista-agendamentos .vazio {
+            text-align: center;
+            color: #888;
+            font-size: 1.1rem;
+            padding: 20px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 40px;
+        }
+
+        .item-agendamento {
+            background: white;
+            border-radius: 30px;
+            padding: 16px 24px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border-left: 6px solid #ff8a65;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .item-agendamento:hover {
+            transform: scale(1.01);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+
+        .item-agendamento .info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .item-agendamento .info strong {
+            color: #4e342e;
+            font-size: 1.1rem;
+        }
+
+        .item-agendamento .info .detalhes {
+            color: #666;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        .item-agendamento .info .detalhes span {
+            background: #f5f5f5;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-right: 6px;
+        }
+
+        .item-agendamento .ordem {
+            background: #ff8a65;
+            color: white;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-right: 12px;
+        }
+
+        .item-agendamento .btn-remover {
+            background: #ef5350;
+            color: white;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .item-agendamento .btn-remover:hover {
+            background: #c62828;
+            transform: scale(1.05);
+        }
+
+        /* ===== SISTEMA DE MÉTRICAS ===== */
+        .metricas-container {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 3px dashed #ffab91;
+        }
+
+        .metricas-container h3 {
+            font-size: 1.8rem;
+            color: #4e342e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .metricas-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .metrica-card {
+            background: white;
+            border-radius: 30px;
+            padding: 20px 30px;
+            min-width: 180px;
+            flex: 1 1 180px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 3px solid #ffab91;
+        }
+
+        .metrica-card .numero {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #4e342e;
+        }
+
+        .metrica-card .rotulo {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .metrica-card .destaque {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .btn-limpar-metricas {
+            background: #78909c;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+
+        .btn-limpar-metricas:hover {
+            background: #546e7a;
+            transform: scale(1.02);
+        }
+
+        /* ===== RODAPÉ ===== */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px dashed #ffab91;
+            color: #5d4037;
+            font-size: 1.1rem;
+        }
+
+        .footer .emoji {
+            font-size: 1.6rem;
+            letter-spacing: 6px;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 700px) {
+            .container { padding: 16px 12px 30px; }
+            .recepcao h1 { font-size: 2.2rem; }
+            #intro h1 { font-size: 2.5rem; }
+            #intro .logo { font-size: 3.5rem; }
+            .card { flex: 1 1 100%; }
+            .form-row { flex-direction: column; align-items: center; }
+            .form-group { width: 100%; max-width: 300px; }
+            .item-agendamento { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .item-agendamento .ordem { margin: 0 0 6px 0; }
+            .metricas-grid { flex-direction: column; align-items: center; }
+            .metrica-card { width: 100%; max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== INTRODUÇÃO (SPLASH SCREEN) ===== -->
+    <div id="intro">
+        <div class="intro-content">
+            <div class="logo">🐶🐱</div>
+            <h1>PetShop <span>Alegria</span></h1>
+            <div class="subtitle">✨ Onde o amor pelos pets é infinito! ✨</div>
+            <div class="patinhas-intro">🐾 ❤️ 🐾 ❤️ 🐾</div>
+            <div class="loading-bar">
+                <div class="fill"></div>
+            </div>
+            <p style="margin-top:12px; color:#6d4c41; font-weight:500; font-size:1rem;">Carregando com carinho...</p>
+        </div>
+    </div>
+
+    <!-- ===== CONFETTI ===== -->
+    <div class="confetti-container" id="confettiBox"></div>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <div class="container">
+
+        <!-- RECEPÇÃO -->
+        <div class="recepcao animado">
+            <h1>🐶 PetShop <span>Alegria</span> 🐱</h1>
+            <div class="patinhas">🐾 🐾 🐾 🐾</div>
+            <p>✨ Recepção quentinha &amp; cheia de amor! ✨</p>
+            <div style="margin-top:10px; font-size:1.8rem;">🛁 🐕 🐩 🐈 🧴</div>
+        </div>
+
+        <!-- PLANOS -->
+        <div class="planos">
+
+            <!-- BARATO -->
+            <div class="card card-barato animado" onclick="irParaAgendamento('Barato', 25)">
+                <h2>💰 Barato</h2>
+                <div class="preco">R$ 25 <span>/ banho</span></div>
+                <ul>
+                    <li>Banho simples</li>
+                    <li>Secagem básica</li>
+                    <li>Escovação leve</li>
+                    <li>Atendimento carinhoso</li>
+                </ul>
+                <div style="text-align:center; margin-top:10px; color:#1e88e5; font-weight:600;">👆 Clique para agendar</div>
+            </div>
+
+            <!-- PREMIUM (com busca incluída) -->
+            <div class="card card-premium animado" onclick="irParaAgendamento('Premium (com busca)', 150)">
+                <h2>⭐ Premium</h2>
+                <div class="preco">R$ 150 <span>/ banho + tosa + busca</span></div>
+                <ul>
+                    <li>Banho aromático</li>
+                    <li>Tosa completa (estilo)</li>
+                    <li>Hidratação profunda</li>
+                    <li>Perfume exclusivo</li>
+                    <li>Corte de unhas</li>
+                    <li>🚗 Busca e leva incluída!</li>
+                    <li>+ Brinde surpresa 🎁</li>
+                </ul>
+                <div style="text-align:center; margin-top:10px; color:#f9a825; font-weight:600;">👆 Clique para agendar</div>
+            </div>
+
+            <!-- BUSCA (individual) -->
+            <div class="card card-busca animado" onclick="irParaAgendamento('Busca', 30)">
+                <h2>🚗 Busca &amp; Leva</h2>
+                <div class="preco">R$ 30 <span>/ trecho</span></div>
+                <ul>
+                    <li>Buscamos seu pet em casa</li>
+                    <li>Transporte confortável</li>
+                    <li>Devolvemos após banho</li>
+                    <li>Segurança e carinho</li>
+                </ul>
+                <div style="text-align:center; margin-top:10px; color:#8e24aa; font-weight:600;">👆 Clique para agendar</div>
+            </div>
+
+            <!-- ALUGUEL -->
+            <div class="card card-aluguel animado" onclick="irParaAgendamento('Aluguel de Dia', 65)">
+                <h2>📅 Aluguel de Dia</h2>
+                <div class="preco">R$ 65 <span>/ dia</span></div>
+                <ul>
+                    <li>Banho + tosa no dia</li>
+                    <li>Brincadeiras supervisionadas</li>
+                    <li>Área de lazer</li>
+                    <li>Pet monitorado</li>
+                </ul>
+                <div style="text-align:center; margin-top:10px; color:#43a047; font-weight:600;">👆 Clique para agendar</div>
+            </div>
+        </div>
+
+        <!-- AGENDAMENTO -->
+        <div class="agendamento animado" id="secaoAgendamento">
+            <h2>📋 Agende já o cuidado do seu pet!</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>🐾 Nome do pet</label>
+                    <input type="text" id="nomePet" placeholder="Ex: Thor" />
+                </div>
+                <div class="form-group">
+                    <label>📞 Seu telefone</label>
+                    <input type="tel" id="telDono" placeholder="(11) 99999-9999" />
+                </div>
+                <div class="form-group">
+                    <label>📅 Data do banho</label>
+                    <input type="date" id="dataBanho" />
+                </div>
+                <div class="form-group">
+                    <label>🕐 Turno</label>
+                    <select id="turno">
+                        <option value="Manhã">Manhã (8h-12h)</option>
+                        <option value="Tarde">Tarde (13h-17h)</option>
+                        <option value="Noite">Noite (18h-21h)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="max-width:400px; margin:10px auto 0;">
+                <label>📌 Plano selecionado</label>
+                <input type="text" id="planoEscolhido" readonly style="background:#f5f5f5; font-weight:600; color:#4e342e;" />
+            </div>
+
+            <div style="text-align:center; margin-top: 20px;">
+                <button class="btn-agendar" onclick="agendarCompleto()">🐕 Agendar agora!</button>
+            </div>
+            <div id="mensagemAgendamento" class="mensagem"></div>
+        </div>
+
+        <!-- ===== LISTA DE AGENDAMENTOS ===== -->
+        <div class="lista-agendamentos" id="listaAgendamentosContainer">
+            <h3>📋 Fila de agendamentos (ordem de chegada)</h3>
+            <div id="listaAgendamentos">
+                <div class="vazio">Nenhum agendamento cadastrado ainda. Agende seu pet! 🐶</div>
+            </div>
+        </div>
+
+        <!-- ===== SISTEMA DE MÉTRICAS ===== -->
+        <div class="metricas-container">
+            <h3>📊 Métricas do dia</h3>
+            <div class="metricas-grid">
+                <div class="metrica-card">
+                    <div class="numero" id="totalBanhos">0</div>
+                    <div class="rotulo">Banhos dados hoje</div>
+                    <div class="destaque">🛁</div>
+                </div>
+                <div class="metrica-card">
+                    <div class="numero" id="totalTosas">0</div>
+                    <div class="rotulo">Tosas feitas hoje</div>
+                    <div class="destaque">✂️</div>
+                </div>
+                <div class="metrica-card">
+                    <div class="numero" id="totalCancelados">0</div>
+                    <div class="rotulo">Cancelamentos hoje</div>
+                    <div class="destaque">↩️</div>
+                </div>
+                <div class="metrica-card">
+                    <div class="numero" id="totalDevolucoes">R$ 0</div>
+                    <div class="rotulo">Valor devolvido hoje</div>
+                    <div class="destaque">💰</div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:12px;">
+                <button class="btn-limpar-metricas" onclick="limparMetricas()">🔄 Reiniciar métricas do dia</button>
+            </div>
+        </div>
+
+        <!-- RODAPÉ -->
+        <div class="footer">
+            <div class="emoji">🐶 🐱 🐰 🐹 🐦 🐢</div>
+            <p>💖 PetShop Alegria – Cuidando do seu melhor amigo com muito amor! 💖</p>
+            <p style="margin-top:6px; font-size:0.9rem; opacity:0.7;">📞 (11) 98765-4321 | Rua dos Animais, 123</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== CACHORRO LATINDO NA INTRODUÇÃO =====
+        function latirCachorro() {
+            if (window.speechSynthesis) {
+                const utter = new SpeechSynthesisUtterance('Au au! Au au!');
+                utter.rate = 0.9;
+                utter.pitch = 1.2;
+                utter.volume = 0.7;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        // ===== INTRODUÇÃO =====
+        window.addEventListener('load', () => {
+            // Latir após 1 segundo
+            setTimeout(latirCachorro, 1000);
+
+            setTimeout(() => {
+                const intro = document.getElementById('intro');
+                intro.classList.add('hide');
+                setTimeout(() => {
+                    intro.style.display = 'none';
+                }, 1300);
+            }, 3000);
+        });
+
+        // ===== CONFETTI =====
+        (function criaConfetti() {
+            const container = document.getElementById('confettiBox');
+            const emojis = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🐾', '🌸', '⭐', '🌈'];
+            for (let i = 0; i < 40; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (1.2 + Math.random() * 1.8) + 'rem';
+                el.style.animationDuration = (6 + Math.random() * 10) + 's';
+                el.style.animationDelay = (Math.random() * 12) + 's';
+                el.style.opacity = 0.4 + Math.random() * 0.5;
+                container.appendChild(el);
+            }
+        })();
+
+        // ===== GERENCIAMENTO DE AGENDAMENTOS (localStorage) =====
+        const STORAGE_KEY = 'petshop_agendamentos';
+        const METRICS_KEY = 'petshop_metricas';
+
+        function carregarAgendamentos() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function salvarAgendamentos(lista) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+        }
+
+        // ===== SISTEMA DE MÉTRICAS =====
+        function carregarMetricas() {
+            const data = localStorage.getItem(METRICS_KEY);
+            return data ? JSON.parse(data) : { banhos: 0, tosas: 0, cancelados: 0, devolucoes: 0 };
+        }
+
+        function salvarMetricas(metricas) {
+            localStorage.setItem(METRICS_KEY, JSON.stringify(metricas));
+            atualizarDisplayMetricas();
+        }
+
+        function atualizarDisplayMetricas() {
+            const m = carregarMetricas();
+            document.getElementById('totalBanhos').textContent = m.banhos;
+            document.getElementById('totalTosas').textContent = m.tosas;
+            document.getElementById('totalCancelados').textContent = m.cancelados;
+            document.getElementById('totalDevolucoes').textContent = `R$ ${m.devolucoes}`;
+        }
+
+        function limparMetricas() {
+            if (confirm('Tem certeza que deseja reiniciar as métricas do dia?')) {
+                salvarMetricas({ banhos: 0, tosas: 0, cancelados: 0, devolucoes: 0 });
+                mostrarMensagem('🔄 Métricas reiniciadas!', '#d1c4e9', '#4a148c');
+            }
+        }
+
+        function incrementarMetrica(tipo, valor = 1) {
+            const m = carregarMetricas();
+            if (tipo === 'banho') m.banhos += valor;
+            else if (tipo === 'tosa') m.tosas += valor;
+            salvarMetricas(m);
+        }
+
+        function incrementarCancelamento(valorDevolvido) {
+            const m = carregarMetricas();
+            m.cancelados += 1;
+            m.devolucoes += valorDevolvido;
+            salvarMetricas(m);
+        }
+
+        // ===== RENDERIZAR LISTA =====
+        function renderizarLista() {
+            const lista = carregarAgendamentos();
+            const container = document.getElementById('listaAgendamentos');
+
+            if (lista.length === 0) {
+                container.innerHTML = `<div class="vazio">Nenhum agendamento cadastrado ainda. Agende seu pet! 🐶</div>`;
+                return;
+            }
+
+            let html = '';
+            lista.forEach((item, index) => {
+                const posicao = index + 1;
+                const dataCriacao = new Date(item.criadoEm).toLocaleString('pt-BR');
+                const servicos = item.plano.includes('Premium') ? 'Banho + Tosa + Busca' : 
+                                item.plano.includes('Aluguel') ? 'Aluguel de Dia' :
+                                item.plano.includes('Busca') ? 'Busca' : 'Banho';
+                html += `
+                    <div class="item-agendamento">
+                        <div class="ordem">#${posicao}</div>
+                        <div class="info">
+                            <strong>${item.nomePet}</strong> — ${item.plano}
+                            <div class="detalhes">
+                                <span>📅 ${item.data}</span>
+                                <span>🕐 ${item.turno}</span>
+                                <span>📞 ${item.telefone}</span>
+                                <span style="font-size:0.85rem; color:#999;">🕒 ${dataCriacao}</span>
+                            </div>
+                        </div>
+                        <button class="btn-remover" onclick="cancelarAgendamento(${index})">↩️ Cancelar (devolver)</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // ===== CANCELAR AGENDAMENTO (com devolução) =====
+        function cancelarAgendamento(index) {
+            const lista = carregarAgendamentos();
+            if (index >= 0 && index < lista.length) {
+                const item = lista[index];
+                let valorDevolucao = 0;
+
+                // Calcular valor a devolver baseado no plano
+                if (item.plano.includes('Premium')) valorDevolucao = 150;
+                else if (item.plano.includes('Aluguel')) valorDevolucao = 65;
+                else if (item.plano.includes('Busca')) valorDevolucao = 30;
+                else if (item.plano.includes('Barato')) valorDevolucao = 25;
+                else valorDevolucao = 0;
+
+                if (confirm(`🐾 Deseja cancelar o agendamento de "${item.nomePet}"?\n💰 Valor a devolver: R$ ${valorDevolucao}`)) {
+                    lista.splice(index, 1);
+                    salvarAgendamentos(lista);
+                    incrementarCancelamento(valorDevolucao);
+                    renderizarLista();
+
+                    const msg = document.getElementById('mensagemAgendamento');
+                    msg.textContent = `✅ Agendamento de "${item.nomePet}" cancelado! 💰 R$ ${valorDevolucao} devolvido ao cliente.`;
+                    msg.style.background = '#d1c4e9';
+                    msg.style.color = '#4a148c';
+                    msg.style.borderColor = '#ab47bc';
+                    msg.classList.add('mostrar');
+                    setTimeout(() => msg.classList.remove('mostrar'), 5000);
+                }
+            }
+        }
+
+        // ===== ADICIONAR AGENDAMENTO =====
+        function adicionarAgendamento(nomePet, telefone, data, turno, plano) {
+            const lista = carregarAgendamentos();
+            const novo = {
+                nomePet: nomePet.trim(),
+                telefone: telefone.trim(),
+                data: data,
+                turno: turno,
+                plano: plano,
+                criadoEm: Date.now()
+            };
+            lista.push(novo);
+            salvarAgendamentos(lista);
+            renderizarLista();
+
+            // Atualizar métricas
+            if (plano.includes('Premium')) {
+                incrementarMetrica('banho');
+                incrementarMetrica('tosa');
+            } else if (plano.includes('Aluguel')) {
+                incrementarMetrica('banho');
+                incrementarMetrica('tosa');
+            } else if (plano.includes('Barato')) {
+                incrementarMetrica('banho');
+            } else if (plano.includes('Busca')) {
+                // Busca não conta como banho/tosa
+            }
+        }
+
+        // ===== IR PARA AGENDAMENTO =====
+        function irParaAgendamento(nomePlano, valor) {
+            document.getElementById('planoEscolhido').value = `${nomePlano} (R$ ${valor})`;
+            const secao = document.getElementById('secaoAgendamento');
+            secao.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const msg = document.getElementById('mensagemAgendamento');
+            msg.textContent = `👉 Plano "${nomePlano}" selecionado! Preencha os dados e confirme.`;
+            msg.style.background = '#fff3cd';
+            msg.style.color = '#856404';
+            msg.style.borderColor = '#ffc107';
+            msg.classList.add('mostrar');
+            clearTimeout(window._timerMsg);
+            window._timerMsg = setTimeout(() => msg.classList.remove('mostrar'), 4000);
+        }
+
+        // ===== AGENDAR COMPLETO =====
+        function agendarCompleto() {
+            const nome = document.getElementById('nomePet').value.trim();
+            const tel = document.getElementById('telDono').value.trim();
+            const data = document.getElementById('dataBanho').value;
+            const turno = document.getElementById('turno').value;
+            const plano = document.getElementById('planoEscolhido').value || 'Não definido';
+
+            if (!nome) {
+                mostrarMensagemErro('Por favor, informe o nome do pet!');
+                return;
+            }
+            if (!tel) {
+                mostrarMensagemErro('Por favor, informe o telefone!');
+                return;
+            }
+            if (!data) {
+                mostrarMensagemErro('Por favor, selecione uma data!');
+                return;
+            }
+
+            adicionarAgendamento(nome, tel, data, turno, plano);
+
+            const msg = document.getElementById('mensagemAgendamento');
+            msg.textContent = `✅ Agendamento concluído para ${nome} (${data} - ${turno})! Plano: ${plano}. 🐶💖`;
+            msg.style.background = '#c8e6c9';
+            msg.style.color = '#1b5e20';
+            msg.style.borderColor = '#66bb6a';
+            msg.classList.add('mostrar');
+            setTimeout(() => msg.classList.remove('mostrar'), 6000);
+
+            document.getElementById('nomePet').value = '';
+            document.getElementById('telDono').value = '';
+            document.getElementById('planoEscolhido').value = '';
+        }
+
+        function mostrarMensagemErro(texto) {
+            const msg = document.getElementById('mensagemAgendamento');
+            msg.textContent = `⚠️ ${texto}`;
+            msg.style.background = '#ffccbc';
+            msg.style.color = '#bf360c';
+            msg.style.borderColor = '#ef5350';
+            msg.classList.add('mostrar');
+            setTimeout(() => msg.classList.remove('mostrar'), 4000);
+        }
+
+        function mostrarMensagem(texto, corFundo, corTexto) {
+            const msg = document.getElementById('mensagemAgendamento');
+            msg.textContent = texto;
+            msg.style.background = corFundo;
+            msg.style.color = corTexto;
+            msg.style.borderColor = '#66bb6a';
+            msg.classList.add('mostrar');
+            setTimeout(() => msg.classList.remove('mostrar'), 4000);
+        }
+
+        // ===== DATA PADRÃO =====
+        (function setDefaultDate() {
+            const hoje = new Date();
+            const dia = String(hoje.getDate()).padStart(2, '0');
+            const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+            const ano = hoje.getFullYear();
+            document.getElementById('dataBanho').value = `${ano}-${mes}-${dia}`;
+        })();
+
+        // ===== INICIALIZAR =====
+        renderizarLista();
+        atualizarDisplayMetricas();
+    </script>
+</body>
+</html>
